@@ -1,0 +1,23 @@
+﻿@model List<WebApplication1.Models.Book> 
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Pregled na knigite: </h2>
+
+<div>
+    <h3>Ime: </h3>
+    <h3>Avtor: </h3>
+</div>
+<div>
+    @{ 
+        foreach (var book in Model)
+            {
+                <div>
+                    <h3>@book.Title @book.Author</h3>
+                    <a href="/kNIGA/Details?id=@book.Id">Informaciite za knigata se ovde --></a>
+                </div>
+            }
+    }
+    <a href="@Url.Action("Create")">Dodadi kniga</a>
+</div>
